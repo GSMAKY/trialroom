@@ -5,9 +5,17 @@ kar baad me online order kar deta hai — Trial Room me poore bazaar ki dukaanen
 ek website par hain, graahak wahi se order karta hai aur order seedha usi
 dukaan ke WhatsApp par jaata hai.
 
-## Kya hai (v1.0.1, 27 Dec 2026)
+## Kya hai (v1.1.0, 27 Dec 2026)
 
 - Homepage Hindi/English toggle ke saath, mobile-first look, bottom navigation
+- Market khoj: local market/area ka naam likho, us market ki dukaanen aur
+  samaan dikhe; market chips bhi hain (demo market DEMO label ke saath)
+- Har product par 3D Trial: samaan 3D me ghoomta hai (drag se ghumao,
+  auto-rotate), rang aur size badal kar "kaise lagega" ka andaza —
+  kapde/jute mannequin/silhouette par. Saaf likha hai: ye andaza hai,
+  asal photo nahi. Free CSS 3D, koi paid 3D API nahi
+- Dukaan location ke saath: market naam, area, shehar, pura pata;
+  dukandaar samaan price/photo link/size/colour ke saath jode
 - Dukaanen list — abhi 6 DEMO dukaanen saaf DEMO label ke saath (asal dukaanen nahi)
 - Product catalog: search + 7 category, 12 demo product
 - Cart, order form (naam/mobile/pata, cash ya UPI)
@@ -35,7 +43,7 @@ dukaan ke WhatsApp par jaata hai.
 
 ## APK
 
-- Package: `com.trialroom.app`, version 1.0.1 (versionCode 2)
+- Package: `com.trialroom.app`, version 1.1.0 (versionCode 3)
 - Internet permission sirf website kholne ke liye; WhatsApp link bahari app me khulta hai
 - Signing key: `src-android/trialroom-release.keystore` (alag key) aur
   `src-android/.keystore-pass` — **dono kabhi upload mat karo** (.gitignore me hain).
@@ -44,7 +52,7 @@ dukaan ke WhatsApp par jaata hai.
 
 ## Test
 
-`node tests/check.js` — 22/22 pass (features, DEMO label, sampark number
+`node tests/check.js` — 31/31 pass (features, DEMO label, sampark number
 nahi, APK size/SHA milan, manifest, permission).
 
 ## Deploy

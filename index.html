@@ -59,6 +59,29 @@ nav.bottom a span{display:block;font-size:20px}
 footer{color:#78716c;text-align:center;padding:28px 14px 10px;font-size:13px;line-height:1.6}
 .wa{background:#16a34a;color:#fff;width:100%;margin-top:8px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;z-index:60;background:#292524;color:#fff;padding:11px 16px;border-radius:99px;display:none;max-width:92vw;text-align:center}
+.marketbar{margin-top:14px;background:#ffffff22;border:1px solid #ffffff55;border-radius:16px;padding:12px}
+.marketbar label{color:#fff}
+.mchip{background:#fff;color:#9a3412;border:1.5px solid #fed7aa}
+.mchip.on{background:#7c2d12;color:#fff}
+.card img.ph{width:100%;height:130px;object-fit:cover;border-radius:12px}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.btnrow button{width:100%}
+.trialbtn{background:linear-gradient(120deg,#7c2d12,#b45309);color:#fff}
+#trialModal{position:fixed;inset:0;z-index:70;display:none}
+#trialModal.open{display:block}
+.trialbox{position:absolute;inset:auto 0 0 0;max-height:94dvh;overflow-y:auto;background:#fff7ed;border-radius:24px 24px 0 0;padding:16px;box-shadow:0 -10px 40px #0005}
+@media(min-width:700px){.trialbox{inset:4dvh auto auto 50%;transform:translateX(-50%);width:min(640px,94vw);border-radius:24px}}
+.stage{height:340px;border-radius:20px;background:radial-gradient(circle at 50% 30%,#fff,#ffedd5 60%,#fed7aa);display:grid;place-items:center;overflow:hidden;touch-action:none;cursor:grab;position:relative}
+.stage:active{cursor:grabbing}
+.scene{width:240px;height:300px;position:relative;transform-style:preserve-3d;will-change:transform}
+.layer{position:absolute;inset:0;display:grid;place-items:center;backface-visibility:hidden}
+.layer svg{width:210px;height:270px;filter:drop-shadow(0 14px 14px #7c2d1240)}
+.floor{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:190px;height:26px;border-radius:50%;background:#7c2d1233}
+.draghint{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#9a3412;font-size:12px;font-weight:700}
+.swatches{display:flex;gap:9px;flex-wrap:wrap;margin:6px 0 12px}
+.swatch{width:38px;height:38px;border-radius:50%;padding:0;border:3px solid #fff;box-shadow:0 0 0 1.5px #d6d3d1}
+.swatch.on{box-shadow:0 0 0 3px #ea580c}
+.sizebtn{background:#fff;border:1.5px solid #fed7aa;color:#9a3412;min-width:52px}
+.sizebtn.on{background:#ea580c;color:#fff}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -75,9 +98,15 @@ footer{color:#78716c;text-align:center;padding:28px 14px 10px;font-size:13px;lin
 <section class="hero">
   <h1 data-i="heroH"></h1>
   <p data-i="heroP"></p>
-  <div class="search">
-    <input id="search" type="search" autocomplete="off">
-    <button class="btn2" id="searchBtn" data-i="searchBtn"></button>
+  <div class="marketbar">
+    <label><span data-i="marketLabel"></span>
+      <div class="search" style="margin-top:6px">
+        <input id="marketSearch" type="search" autocomplete="off">
+        <button class="btn2" id="marketBtn" data-i="marketBtn"></button>
+      </div>
+    </label>
+    <div class="chips" id="marketChips" style="margin-top:10px;padding-bottom:2px"></div>
+    <p id="marketInfo" style="margin:6px 0 0;font-size:13px;font-weight:700"></p>
   </div>
 </section>
 
@@ -88,6 +117,10 @@ footer{color:#78716c;text-align:center;padding:28px 14px 10px;font-size:13px;lin
 
 <section id="products">
   <h2 data-i="prodH"></h2><p class="sub" data-i="prodP"></p>
+  <div class="search" style="margin-bottom:10px">
+    <input id="search" type="search" autocomplete="off">
+    <button class="btn" id="searchBtn" data-i="searchBtn"></button>
+  </div>
   <div class="chips" id="catChips"></div>
   <div class="grid" id="prodGrid"></div>
   <p class="muted" id="noProd" style="display:none"></p>
@@ -107,8 +140,8 @@ footer{color:#78716c;text-align:center;padding:28px 14px 10px;font-size:13px;lin
 <section id="app">
   <h2 data-i="appH"></h2><p class="sub" data-i="appP"></p>
   <div class="card">
-    <p style="margin:0 0 6px"><b>Trial Room Android App — v1.0.1</b></p>
-    <p class="muted" style="margin:0 0 12px"><span data-i="size"></span>: 12.5 KB<br>SHA-256: <span style="word-break:break-all">fdf5787453bbe8bbb3cce769d99ac62312d7cc918e758946375441bc184eb8c3</span></p>
+    <p style="margin:0 0 6px"><b>Trial Room Android App — v1.1.0</b></p>
+    <p class="muted" style="margin:0 0 12px"><span data-i="size"></span>: 12.5 KB<br>SHA-256: <span style="word-break:break-all">8b9bb8fc59a900455e5735a1b7c5249467230fd57a670a1bced27aeb8a9b7b4e</span></p>
     <a href="download/TrialRoom.apk" download><button class="btn" style="width:100%" data-i="apkBtn"></button></a>
     <div class="note" style="margin-top:12px" data-i="apkWarn"></div>
   </div>
@@ -123,8 +156,13 @@ footer{color:#78716c;text-align:center;padding:28px 14px 10px;font-size:13px;lin
     </div>
     <div class="two">
       <label><span data-i="fCat"></span><select name="cat" id="shopCat"></select></label>
-      <label><span data-i="fArea"></span><input name="area" maxlength="80"></label>
+      <label><span data-i="fMarket"></span><input name="market" required maxlength="80"></label>
     </div>
+    <div class="two">
+      <label><span data-i="fArea"></span><input name="area" maxlength="80"></label>
+      <label><span data-i="fCity"></span><input name="city" maxlength="60"></label>
+    </div>
+    <label><span data-i="fShopAddr"></span><input name="address" maxlength="160"></label>
     <label><span data-i="fWa"></span><input name="whatsapp" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" required></label>
     <p class="muted" style="margin:0" data-i="waHint"></p>
     <button class="btn" data-i="addBtn"></button>
@@ -139,6 +177,12 @@ footer{color:#78716c;text-align:center;padding:28px 14px 10px;font-size:13px;lin
       <label><span data-i="fPrice"></span><input name="price" type="number" min="1" max="1000000" required></label>
       <label><span data-i="fCat"></span><select name="cat" id="prodCat"></select></label>
     </div>
+    <label><span data-i="fPhoto"></span><input name="photo" type="url" maxlength="500" placeholder="https://…"></label>
+    <div class="two">
+      <label><span data-i="fSizes"></span><input name="sizes" maxlength="80" placeholder="S, M, L, XL"></label>
+      <label><span data-i="fColours"></span><input name="colours" maxlength="120" placeholder="Laal, Neela, Kaala"></label>
+    </div>
+    <p class="muted" style="margin:0" data-i="trialHint"></p>
     <button class="ghost" data-i="addProdBtn"></button>
   </form>
 </section>
@@ -190,6 +234,29 @@ footer{color:#78716c;text-align:center;padding:28px 14px 10px;font-size:13px;lin
     <div id="orderDone" style="margin-top:14px"></div>
   </div>
 </div>
+<div id="trialModal" role="dialog" aria-modal="true">
+  <div class="scrim" id="trialScrim"></div>
+  <div class="trialbox">
+    <div style="display:flex;align-items:center;gap:10px"><h2 style="margin:0" id="trialTitle"></h2><div class="spacer"></div>
+    <button class="ghost" id="closeTrial">✕</button></div>
+    <p class="muted" id="trialShop" style="margin:4px 0 10px"></p>
+    <div class="stage" id="trialStage">
+      <div class="floor"></div>
+      <div class="scene" id="trialScene"></div>
+      <div class="draghint" data-i="dragHint"></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="ghost" id="rotateBtn" style="flex:1"></button>
+      <span class="price" id="trialPrice" style="align-self:center"></span>
+    </div>
+    <h3 style="margin:16px 0 4px" data-i="colourH"></h3>
+    <div class="swatches" id="trialColours"></div>
+    <h3 style="margin:10px 0 4px" data-i="sizeH"></h3>
+    <div class="chips" id="trialSizes"></div>
+    <div class="note" data-i="trialNote"></div>
+    <button class="btn" id="trialAdd" style="width:100%;margin-top:12px" data-i="trialAdd"></button>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -203,27 +270,27 @@ const CATS=[
  {id:"shringaar",ico:"💄",hi:"श्रृंगार",en:"Beauty"},
  {id:"ghar",ico:"🏠",hi:"घर का सामान",en:"Home Items"}];
 const DEMO_SHOPS=[
- {id:"d1",demo:1,ico:"👕",cat:"kapde",hi:"डेमो कपड़ा दुकान",en:"Demo Clothes Shop",areaHi:"डेमो बाज़ार",areaEn:"Demo Bazaar",whatsapp:""},
- {id:"d2",demo:1,ico:"👟",cat:"jute",hi:"डेमो जूता दुकान",en:"Demo Footwear Shop",areaHi:"डेमो बाज़ार",areaEn:"Demo Bazaar",whatsapp:""},
- {id:"d3",demo:1,ico:"📱",cat:"mobile",hi:"डेमो मोबाइल दुकान",en:"Demo Mobile Shop",areaHi:"डेमो बाज़ार",areaEn:"Demo Bazaar",whatsapp:""},
- {id:"d4",demo:1,ico:"🛒",cat:"kirana",hi:"डेमो किराना दुकान",en:"Demo Grocery Shop",areaHi:"डेमो बाज़ार",areaEn:"Demo Bazaar",whatsapp:""},
- {id:"d5",demo:1,ico:"🔌",cat:"electronics",hi:"डेमो इलेक्ट्रॉनिक्स दुकान",en:"Demo Electronics Shop",areaHi:"डेमो बाज़ार",areaEn:"Demo Bazaar",whatsapp:""},
- {id:"d6",demo:1,ico:"💄",cat:"shringaar",hi:"डेमो श्रृंगार दुकान",en:"Demo Beauty Shop",areaHi:"डेमो बाज़ार",areaEn:"Demo Bazaar",whatsapp:""}];
+ {id:"d1",demo:1,ico:"👕",cat:"kapde",hi:"डेमो कपड़ा दुकान",en:"Demo Clothes Shop",areaHi:"डेमो बाज़ार",areaEn:"Demo Bazaar",marketHi:"डेमो सदर बाज़ार",marketEn:"Demo Sadar Bazaar",cityHi:"डेमो शहर",cityEn:"Demo City",addrHi:"डेमो पता — उदाहरण मात्र",addrEn:"Demo address — example only",whatsapp:""},
+ {id:"d2",demo:1,ico:"👟",cat:"jute",hi:"डेमो जूता दुकान",en:"Demo Footwear Shop",areaHi:"डेमो बाज़ार",areaEn:"Demo Bazaar",marketHi:"डेमो सदर बाज़ार",marketEn:"Demo Sadar Bazaar",cityHi:"डेमो शहर",cityEn:"Demo City",addrHi:"डेमो पता — उदाहरण मात्र",addrEn:"Demo address — example only",whatsapp:""},
+ {id:"d3",demo:1,ico:"📱",cat:"mobile",hi:"डेमो मोबाइल दुकान",en:"Demo Mobile Shop",areaHi:"डेमो बाज़ार",areaEn:"Demo Bazaar",marketHi:"डेमो स्टेशन रोड मार्केट",marketEn:"Demo Station Road Market",cityHi:"डेमो शहर",cityEn:"Demo City",addrHi:"डेमो पता — उदाहरण मात्र",addrEn:"Demo address — example only",whatsapp:""},
+ {id:"d4",demo:1,ico:"🛒",cat:"kirana",hi:"डेमो किराना दुकान",en:"Demo Grocery Shop",areaHi:"डेमो बाज़ार",areaEn:"Demo Bazaar",marketHi:"डेमो सदर बाज़ार",marketEn:"Demo Sadar Bazaar",cityHi:"डेमो शहर",cityEn:"Demo City",addrHi:"डेमो पता — उदाहरण मात्र",addrEn:"Demo address — example only",whatsapp:""},
+ {id:"d5",demo:1,ico:"🔌",cat:"electronics",hi:"डेमो इलेक्ट्रॉनिक्स दुकान",en:"Demo Electronics Shop",areaHi:"डेमो बाज़ार",areaEn:"Demo Bazaar",marketHi:"डेमो स्टेशन रोड मार्केट",marketEn:"Demo Station Road Market",cityHi:"डेमो शहर",cityEn:"Demo City",addrHi:"डेमो पता — उदाहरण मात्र",addrEn:"Demo address — example only",whatsapp:""},
+ {id:"d6",demo:1,ico:"💄",cat:"shringaar",hi:"डेमो श्रृंगार दुकान",en:"Demo Beauty Shop",areaHi:"डेमो बाज़ार",areaEn:"Demo Bazaar",marketHi:"डेमो स्टेशन रोड मार्केट",marketEn:"Demo Station Road Market",cityHi:"डेमो शहर",cityEn:"Demo City",addrHi:"डेमो पता — उदाहरण मात्र",addrEn:"Demo address — example only",whatsapp:""}];
 const DEMO_PRODS=[
- {id:"p1",shop:"d1",cat:"kapde",ico:"👕",hi:"डेमो टी-शर्ट",en:"Demo T-Shirt",price:399,mrp:599},
- {id:"p2",shop:"d1",cat:"kapde",ico:"👖",hi:"डेमो जींस",en:"Demo Jeans",price:899,mrp:1299},
- {id:"p3",shop:"d2",cat:"jute",ico:"👟",hi:"डेमो स्पोर्ट्स जूते",en:"Demo Sports Shoes",price:999,mrp:1499},
- {id:"p4",shop:"d2",cat:"jute",ico:"🩴",hi:"डेमो चप्पल",en:"Demo Slippers",price:249,mrp:349},
- {id:"p5",shop:"d3",cat:"mobile",ico:"🎧",hi:"डेमो ईयरबड्स",en:"Demo Earbuds",price:1299,mrp:1999},
- {id:"p6",shop:"d3",cat:"mobile",ico:"🔋",hi:"डेमो पावर बैंक",en:"Demo Power Bank",price:899,mrp:1299},
+ {id:"p1",shop:"d1",cat:"kapde",ico:"👕",hi:"डेमो टी-शर्ट",en:"Demo T-Shirt",price:399,sizes:["S","M","L","XL"],colours:["#dc2626","#2563eb","#111827","#16a34a"],mrp:599},
+ {id:"p2",shop:"d1",cat:"kapde",ico:"👖",hi:"डेमो जींस",en:"Demo Jeans",price:899,sizes:["28","30","32","34"],colours:["#1e3a8a","#111827","#6b7280"],mrp:1299},
+ {id:"p3",shop:"d2",cat:"jute",ico:"👟",hi:"डेमो स्पोर्ट्स जूते",en:"Demo Sports Shoes",price:999,sizes:["6","7","8","9","10"],colours:["#dc2626","#111827","#f8fafc","#2563eb"],mrp:1499},
+ {id:"p4",shop:"d2",cat:"jute",ico:"🩴",hi:"डेमो चप्पल",en:"Demo Slippers",price:249,sizes:["6","7","8","9"],colours:["#92400e","#111827","#dc2626"],mrp:349},
+ {id:"p5",shop:"d3",cat:"mobile",ico:"🎧",hi:"डेमो ईयरबड्स",en:"Demo Earbuds",price:1299,sizes:[],colours:["#111827","#f8fafc"],mrp:1999},
+ {id:"p6",shop:"d3",cat:"mobile",ico:"🔋",hi:"डेमो पावर बैंक",en:"Demo Power Bank",price:899,sizes:[],colours:["#111827","#2563eb"],mrp:1299},
  {id:"p7",shop:"d4",cat:"kirana",ico:"🍚",hi:"डेमो चावल 5 किलो",en:"Demo Rice 5 kg",price:325,mrp:375},
  {id:"p8",shop:"d4",cat:"kirana",ico:"🫘",hi:"डेमो दाल 1 किलो",en:"Demo Dal 1 kg",price:145,mrp:170},
  {id:"p9",shop:"d5",cat:"electronics",ico:"💡",hi:"डेमो एलईडी बल्ब",en:"Demo LED Bulb",price:149,mrp:220},
  {id:"p10",shop:"d5",cat:"electronics",ico:"🌀",hi:"डेमो टेबल पंखा",en:"Demo Table Fan",price:1499,mrp:1999},
- {id:"p11",shop:"d6",cat:"shringaar",ico:"🧴",hi:"डेमो शैम्पू",en:"Demo Shampoo",price:199,mrp:260},
- {id:"p12",shop:"d6",cat:"shringaar",ico:"💄",hi:"डेमो लिपस्टिक",en:"Demo Lipstick",price:299,mrp:450}];
+ {id:"p11",shop:"d6",cat:"shringaar",ico:"🧴",hi:"डेमो शैम्पू",en:"Demo Shampoo",price:199,sizes:["100 ml","200 ml","340 ml"],colours:["#16a34a","#f59e0b"],mrp:260},
+ {id:"p12",shop:"d6",cat:"shringaar",ico:"💄",hi:"डेमो लिपस्टिक",en:"Demo Lipstick",price:299,sizes:[],colours:["#dc2626","#db2777","#7c2d12"],mrp:450}];
 const T={
-hi:{tag:"अपने बाज़ार की दुकानें ऑनलाइन",cart:"टोकरी",heroH:"दुकान पर देखा, अब घर बैठे मँगाओ",heroP:"पूरे बाज़ार की दुकानें एक ही जगह। सामान चुनो, टोकरी में डालो और ऑर्डर सीधे दुकान के WhatsApp पर भेजो। दुकान वाला सामान घर तक पहुँचाएगा या दुकान से ले जाना होगा — यह दुकान से तय होगा।",searchBtn:"खोजो",searchPh:"सामान या दुकान खोजो…",
+hi:{marketLabel:"🏪 अपना लोकल मार्केट खोजो — घर बैठे पूरा बाज़ार देखो",marketBtn:"मार्केट खोजो",marketPh:"मार्केट / इलाके का नाम लिखो…",allMarkets:"सभी मार्केट",marketAllInfo:"सभी मार्केट की दुकानें दिख रही हैं",marketNone:"इस नाम का मार्केट नहीं मिला। दूसरा नाम आज़माओ या सभी मार्केट देखो।",shopsIn:"दुकानें",fMarket:"मार्केट का नाम",fCity:"शहर",fShopAddr:"दुकान का पूरा पता",fPhoto:"सामान की फोटो का लिंक (https, वैकल्पिक)",fSizes:"साइज़ (कॉमा से अलग)",fColours:"रंग (कॉमा से अलग)",trialHint:"साइज़ और रंग भरोगे तो ग्राहक 3D Trial में रंग-साइज़ बदलकर देख सकेगा।",trialBtn:"🧍 3D Trial",dragHint:"उँगली/माउस से घुमाकर देखो",colourH:"रंग चुनो",sizeH:"साइज़ चुनो",trialNote:"⚠ यह 3D अंदाज़ा है, असली फोटो नहीं। रंग और साइज़ का अंदाज़ा मिलेगा — असली सामान दुकान पर या डिलीवरी पर देखकर ही पक्का करो।",trialAdd:"इस रंग-साइज़ के साथ टोकरी में डालो",rotateOn:"⏸ घुमाना रोको",rotateOff:"▶ अपने आप घुमाओ",noSize:"साइज़ लागू नहीं",tag:"अपने बाज़ार की दुकानें ऑनलाइन",cart:"टोकरी",heroH:"दुकान पर देखा, अब घर बैठे मँगाओ",heroP:"पूरे बाज़ार की दुकानें एक ही जगह। सामान चुनो, टोकरी में डालो और ऑर्डर सीधे दुकान के WhatsApp पर भेजो। दुकान वाला सामान घर तक पहुँचाएगा या दुकान से ले जाना होगा — यह दुकान से तय होगा।",searchBtn:"खोजो",searchPh:"सामान या दुकान खोजो…",
 shopsH:"बाज़ार की दुकानें",shopsP:"नीचे डेमो दुकानें उदाहरण के लिए हैं। असली दुकानें जुड़ने पर यहाँ दिखेंगी।",prodH:"सामान",prodP:"श्रेणी चुनो या खोजो। दाम डेमो सामान के उदाहरण हैं।",all:"सब",addCart:"टोकरी में डालो",noProd:"कोई सामान नहीं मिला। दूसरा नाम या श्रेणी आज़माओ।",
 howH:"यह कैसे काम करता है",howP:"ग्राहक दुकान पर सामान देख-परखकर बाद में ऑनलाइन मँगा लेता है — वही ऑर्डर अब अपने बाज़ार की दुकान को मिले, यही Trial Room का विचार है।",
 s1h:"दुकानें जुड़ें",s1p:"बाज़ार की हर दुकान अपना नाम, सामान और WhatsApp नंबर यहाँ जोड़े।",s2h:"ग्राहक ऑर्डर करे",s2p:"ग्राहक सामान चुनकर नाम, मोबाइल और पता भरे।",s3h:"ऑर्डर WhatsApp पर",s3p:"ऑर्डर सीधे उसी दुकान के WhatsApp पर जाए, बीच में कोई नहीं।",s4h:"दुकान पहुँचाए",s4p:"दुकान सामान पहुँचाए या ग्राहक दुकान से ले जाए, पैसा दुकान को मिले।",
@@ -237,7 +304,7 @@ thOrder:"ऑर्डर",thShop:"दुकान",thTotal:"रकम",thComm:"�
 nShops:"दुकानें",nProd:"सामान",nAdd:"दुकान जोड़ो",nAdmin:"एडमिन",foot:"अपने बाज़ार की दुकानें, एक ही जगह। डेमो दुकानें उदाहरण मात्र हैं।",
 cartH:"तुम्हारी टोकरी",cartEmpty:"टोकरी खाली है। सामान चुनकर डालो।",total:"कुल",fName:"तुम्हारा नाम",fMobile:"मोबाइल नंबर (10 अंक)",fAddr:"पूरा पता",fPay:"पैसे कैसे दोगे",payCod:"सामान मिलने पर नकद",payUpi:"UPI से दुकान को",placeOrder:"ऑर्डर करो",
 orderOk:"✅ ऑर्डर बन गया",orderWa:"WhatsApp पर दुकान को भेजो",noWa:"इस दुकान का WhatsApp नंबर अभी जुड़ा नहीं है (डेमो दुकान)। ऑर्डर यहाँ सहेज लिया गया है — असली दुकान जुड़ने पर ऑर्डर सीधे उसके WhatsApp पर जाएगा।",copyOrder:"ऑर्डर की नकल करो",copied:"नकल हो गई",added:"टोकरी में डल गया",shopAdded:"दुकान जुड़ गई — अब उसमें सामान जोड़ो",prodAdded:"सामान जुड़ गया",rateSaved:"कमीशन दर सहेज ली",demoBadge:"DEMO",newBadge:"नई दुकान",example:"उदाहरण"},
-en:{tag:"Your bazaar shops, online",cart:"Cart",heroH:"Seen it in the shop? Order it from home",heroP:"Every shop of the bazaar in one place. Pick items, add to cart and send the order straight to the shop on WhatsApp. Delivery or pickup is decided with the shop.",searchBtn:"Search",searchPh:"Search items or shops…",
+en:{marketLabel:"🏪 Find your local market — see the whole bazaar from home",marketBtn:"Find market",marketPh:"Type market / area name…",allMarkets:"All markets",marketAllInfo:"Showing shops from all markets",marketNone:"No market with this name. Try another name or view all markets.",shopsIn:"shops",fMarket:"Market name",fCity:"City",fShopAddr:"Full shop address",fPhoto:"Product photo link (https, optional)",fSizes:"Sizes (comma separated)",fColours:"Colours (comma separated)",trialHint:"Add sizes and colours so customers can change them in the 3D Trial.",trialBtn:"🧍 3D Trial",dragHint:"Drag to rotate and look around",colourH:"Choose colour",sizeH:"Choose size",trialNote:"⚠ This is a 3D estimate, not a real photo. It gives an idea of colour and size — confirm the real item at the shop or on delivery.",trialAdd:"Add to cart with this colour & size",rotateOn:"⏸ Stop rotation",rotateOff:"▶ Auto-rotate",noSize:"No size",tag:"Your bazaar shops, online",cart:"Cart",heroH:"Seen it in the shop? Order it from home",heroP:"Every shop of the bazaar in one place. Pick items, add to cart and send the order straight to the shop on WhatsApp. Delivery or pickup is decided with the shop.",searchBtn:"Search",searchPh:"Search items or shops…",
 shopsH:"Bazaar shops",shopsP:"The shops below are demo examples. Real shops will appear here once they join.",prodH:"Products",prodP:"Pick a category or search. Prices shown are demo examples.",all:"All",addCart:"Add to cart",noProd:"No product found. Try another name or category.",
 howH:"How it works",howP:"Customers try things in a shop and later order online — Trial Room makes sure that order goes to your own bazaar shop.",
 s1h:"Shops join",s1p:"Each bazaar shop adds its name, products and WhatsApp number.",s2h:"Customer orders",s2p:"The customer picks items and fills name, mobile and address.",s3h:"Order on WhatsApp",s3p:"The order goes straight to that shop's WhatsApp.",s4h:"Shop delivers",s4p:"The shop delivers or the customer picks up, and pays the shop.",
@@ -255,7 +322,7 @@ let lang=localStorage.getItem("trialroom_lang")||"hi";
 let state=JSON.parse(localStorage.getItem("trialroom_v1")||"{}");
 state.shops=state.shops||[];state.prods=state.prods||[];state.orders=state.orders||[];
 state.cart=state.cart||{};state.rate=(state.rate==null?5:state.rate);
-let activeCat="all",query="";
+let activeCat="all",query="",marketQuery="";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
@@ -268,22 +335,43 @@ const nameOf=o=>lang==="hi"?(o.hi||o.name):(o.en||o.name);
 function save(){localStorage.setItem("trialroom_v1",JSON.stringify(state));}
 function toast(msg){const el=$("#toast");el.textContent=msg;el.style.display="block";setTimeout(()=>el.style.display="none",2200);}
 function catName(id){const c=CATS.find(x=>x.id===id);return c?(c.ico+" "+(lang==="hi"?c.hi:c.en)):id;}
+const shopMarket=s=>lang==="hi"?(s.marketHi||s.market||""):(s.marketEn||s.market||"");
+const shopCity=s=>lang==="hi"?(s.cityHi||s.city||""):(s.cityEn||s.city||"");
+const shopAddr=s=>lang==="hi"?(s.addrHi||s.address||""):(s.addrEn||s.address||"");
+const shopArea=s=>lang==="hi"?(s.areaHi||s.area||""):(s.areaEn||s.area||"");
+function marketMatch(s){if(!marketQuery)return true;const q=marketQuery.toLowerCase();
+ return [s.market,s.marketHi,s.marketEn,s.area,s.areaHi,s.areaEn,s.city,s.cityHi,s.cityEn,s.address]
+  .some(v=>v&&String(v).toLowerCase().includes(q));}
+function marketsList(){const m=new Map();
+ shops().forEach(s=>{const k=shopMarket(s);if(!k)return;
+  if(!m.has(k))m.set(k,{name:k,demo:!!s.demo,count:0});m.get(k).count++;});
+ return [...m.values()];}
 function renderStatic(){
  document.documentElement.lang=lang==="hi"?"hi-IN":"en-IN";
  document.querySelectorAll("[data-i]").forEach(el=>{el.textContent=t(el.dataset.i);});
  $("#langBtn").textContent=lang==="hi"?"English":"हिंदी";
  $("#search").placeholder=t("searchPh");
+ $("#marketSearch").placeholder=t("marketPh");
  const opts=CATS.map(c=>`<option value="${c.id}">${esc(catName(c.id))}</option>`).join("");
  $("#shopCat").innerHTML=opts;$("#prodCat").innerHTML=opts;
  $("#prodShop").innerHTML=shops().map(s=>`<option value="${s.id}">${esc(nameOf(s))}${s.demo?" (DEMO)":""}</option>`).join("");
  $("#commRate").value=state.rate;
 }
+function renderMarketChips(){
+ const ms=marketsList();
+ $("#marketChips").innerHTML=[`<button class="chip mchip ${!marketQuery?"on":""}" onclick="setMarket('')">🏪 ${t("allMarkets")}</button>`]
+ .concat(ms.map(m=>`<button class="chip mchip ${marketQuery===m.name?"on":""}" onclick="setMarket(${JSON.stringify(m.name)})">📍 ${esc(m.name)}${m.demo?" (DEMO)":""} · ${m.count} ${t("shopsIn")}</button>`)).join("");
+ const n=shops().filter(marketMatch).length;
+ $("#marketInfo").textContent=!marketQuery?t("marketAllInfo"):(n?("📍 "+marketQuery+" — "+n+" "+t("shopsIn")):t("marketNone"));
+}
 function renderShops(){
- $("#shopGrid").innerHTML=shops().map(s=>`<div class="card shopcard">
+ const list=shops().filter(marketMatch);
+ $("#shopGrid").innerHTML=list.length?list.map(s=>`<div class="card shopcard">
   <span class="demo ${s.demo?"":"newbadge"}">${s.demo?t("demoBadge"):t("newBadge")}</span>
   <div class="ico">${s.ico||"🏪"}</div><h3>${esc(nameOf(s))}</h3>
-  <p class="muted">${esc(catName(s.cat))}<br>${esc(lang==="hi"?(s.areaHi||s.area||""):(s.areaEn||s.area||""))}</p>
-  <button class="ghost" onclick="filterShop('${s.id}')">${t("prodH")} →</button></div>`).join("");
+  <p class="muted">${esc(catName(s.cat))}<br>📍 ${esc(shopMarket(s))}${shopArea(s)?" · "+esc(shopArea(s)):""}${shopCity(s)?" · "+esc(shopCity(s)):""}${shopAddr(s)?"<br>"+esc(shopAddr(s)):""}</p>
+  <button class="ghost" onclick="filterShop('${s.id}')">${t("prodH")} →</button></div>`).join("")
+ :`<p class="muted">${t("marketNone")}</p>`;
 }
 function renderChips(){
  $("#catChips").innerHTML=[`<button class="chip ${activeCat==="all"?"on":""}" onclick="setCat('all')">🧺 ${t("all")}</button>`]
@@ -291,24 +379,33 @@ function renderChips(){
 }
 function renderProds(){
  const q=query.trim().toLowerCase();
- const list=prods().filter(p=>(activeCat==="all"||p.cat===activeCat)&&(!q||nameOf(p).toLowerCase().includes(q)||(p.hi||"").includes(query)||(p.en||"").toLowerCase().includes(q)||nameOf(shopById(p.shop)||{}).toLowerCase().includes(q)));
+ const list=prods().filter(p=>{const s=shopById(p.shop);
+  return (!s||marketMatch(s))&&(activeCat==="all"||p.cat===activeCat)&&(!q||nameOf(p).toLowerCase().includes(q)||(p.hi||"").includes(query)||(p.en||"").toLowerCase().includes(q)||nameOf(s||{}).toLowerCase().includes(q));});
  $("#noProd").style.display=list.length?"none":"block";$("#noProd").textContent=t("noProd");
- $("#prodGrid").innerHTML=list.map(p=>{const s=shopById(p.shop);return `<div class="card">
+ $("#prodGrid").innerHTML=list.map(p=>{const s=shopById(p.shop);
+  const photo=p.photo&&/^https:\/\//.test(p.photo)?`<img class="ph" src="${esc(p.photo)}" alt="" loading="lazy" onerror="this.remove()">`:`<div class="ico">${p.ico||"📦"}</div>`;
+  const meta=[(p.sizes&&p.sizes.length)?t("sizeH").replace(/ चुनो|Choose /g,"")+": "+p.sizes.join(", "):"",
+              (p.colours&&p.colours.length)?p.colours.length+" "+(lang==="hi"?"रंग":"colours"):""].filter(Boolean).join(" · ");
+  return `<div class="card">
   ${s&&s.demo?`<span class="demo">${t("demoBadge")}</span>`:""}
-  <div class="ico">${p.ico||"📦"}</div><h3>${esc(nameOf(p))}</h3>
-  <p class="muted">${esc(s?nameOf(s):"")}</p>
+  ${photo}<h3>${esc(nameOf(p))}</h3>
+  <p class="muted">${esc(s?nameOf(s):"")}${s&&shopMarket(s)?"<br>📍 "+esc(shopMarket(s)):""}${meta?"<br>"+esc(meta):""}</p>
   <span class="price">${money(p.price)}</span>${p.mrp?`<span class="mrp">${money(p.mrp)}</span>`:""}
-  <button class="btn" onclick="addCart('${p.id}')">${t("addCart")}</button></div>`;}).join("");
+  <div class="btnrow"><button class="trialbtn" onclick="openTrial('${p.id}')">${t("trialBtn")}</button>
+  <button class="btn" onclick="addCart('${p.id}')">${t("addCart")}</button></div></div>`;}).join("");
 }
-function cartItems(){return Object.keys(state.cart).map(id=>({p:prodById(id),qty:state.cart[id]})).filter(x=>x.p&&x.qty>0);}
+function cartItems(){return Object.keys(state.cart).map(key=>{
+ const [id,colour,size]=key.split("|");
+ return {key,p:prodById(id),qty:state.cart[key],colour:colour||"",size:size||""};
+}).filter(x=>x.p&&x.qty>0);}
 function cartTotal(){return cartItems().reduce((a,x)=>a+x.p.price*x.qty,0);}
 function renderCart(){
  const items=cartItems();
  $("#cartCount").textContent=items.reduce((a,x)=>a+x.qty,0);
  $("#cartLines").innerHTML=items.length?items.map(x=>`<div class="cartline">
    <div style="font-size:30px">${x.p.ico||"📦"}</div>
-   <div style="flex:1"><b>${esc(nameOf(x.p))}</b><br><span class="muted">${esc(nameOf(shopById(x.p.shop)||{}))}</span><br><span class="price">${money(x.p.price*x.qty)}</span></div>
-   <div class="qty"><button onclick="chgQty('${x.p.id}',-1)">−</button><b>${x.qty}</b><button onclick="chgQty('${x.p.id}',1)">+</button></div></div>`).join("")
+   <div style="flex:1"><b>${esc(nameOf(x.p))}</b>${x.size||x.colour?`<br><span class="muted">${x.size?esc(t("sizeH").replace(/ चुनो|Choose /g,""))+": "+esc(x.size):""}${x.size&&x.colour?" · ":""}${x.colour?esc(colourLabel(x.colour)):""}</span>`:""}<br><span class="muted">${esc(nameOf(shopById(x.p.shop)||{}))}</span><br><span class="price">${money(x.p.price*x.qty)}</span></div>
+   <div class="qty"><button onclick="chgQty('${x.key}',-1)">−</button><b>${x.qty}</b><button onclick="chgQty('${x.key}',1)">+</button></div></div>`).join("")
   :`<p class="muted">${t("cartEmpty")}</p>`;
  $("#cartTotal").textContent=items.length?t("total")+": "+money(cartTotal()):"";
  $("#orderForm").style.display=items.length?"grid":"none";
@@ -324,10 +421,18 @@ function renderAdmin(){
   state.orders.slice().reverse().map(o=>`<tr><td>${esc(o.id)}<br><span class="muted">${esc(o.date)}</span></td><td>${esc(o.shopName)}</td><td>${esc(o.custName)}</td><td>${money(o.total)}</td><td>${money(Math.round(o.total*state.rate/100))}</td></tr>`).join("")+"</table>"
   :`<p class="muted">${t("noOrders")}</p>`;
 }
-function render(){renderStatic();renderShops();renderChips();renderProds();renderCart();renderAdmin();}
+function render(){renderStatic();renderMarketChips();renderShops();renderChips();renderProds();renderCart();renderAdmin();}
 window.setCat=c=>{activeCat=c;renderChips();renderProds();};
+window.setMarket=m=>{marketQuery=m;$("#marketSearch").value=m;renderMarketChips();renderShops();renderProds();
+ document.getElementById("shops").scrollIntoView({behavior:"smooth"});};
+$("#marketSearch").oninput=e=>{marketQuery=e.target.value.trim();renderMarketChips();renderShops();renderProds();};
+$("#marketBtn").onclick=()=>{marketQuery=$("#marketSearch").value.trim();renderMarketChips();renderShops();renderProds();
+ document.getElementById("shops").scrollIntoView({behavior:"smooth"});};
 window.filterShop=id=>{const s=shopById(id);query=s?nameOf(s):"";$("#search").value=query;activeCat="all";renderChips();renderProds();document.getElementById("products").scrollIntoView({behavior:"smooth"});};
-window.addCart=id=>{state.cart[id]=(state.cart[id]||0)+1;save();renderCart();toast(t("added"));};
+window.addCart=(id,colour,size)=>{const key=[id,colour||"",size||""].join("|");
+ state.cart[key]=(state.cart[key]||0)+1;save();renderCart();toast(t("added"));};
+const COLOUR_NAMES={"#dc2626":["लाल","Red"],"#2563eb":["नीला","Blue"],"#111827":["काला","Black"],"#16a34a":["हरा","Green"],"#f8fafc":["सफ़ेद","White"],"#1e3a8a":["गहरा नीला","Dark blue"],"#6b7280":["धूसर","Grey"],"#92400e":["भूरा","Brown"],"#f59e0b":["पीला","Yellow"],"#db2777":["गुलाबी","Pink"],"#7c2d12":["मैरून","Maroon"]};
+function colourLabel(c){const n=COLOUR_NAMES[String(c).toLowerCase()];return n?(lang==="hi"?n[0]:n[1]):c;}
 window.chgQty=(id,d)=>{state.cart[id]=(state.cart[id]||0)+d;if(state.cart[id]<=0)delete state.cart[id];save();renderCart();};
 $("#langBtn").onclick=()=>{lang=lang==="hi"?"en":"hi";localStorage.setItem("trialroom_lang",lang);render();};
 $("#search").oninput=e=>{query=e.target.value;renderProds();};
@@ -338,12 +443,17 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#cartDrawer").cla
 $("#shopForm").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
  const cat=CATS.find(c=>c.id===f.get("cat"));
  state.shops.push({id:"s"+Date.now(),ico:cat?cat.ico:"🏪",cat:f.get("cat"),name:String(f.get("name")).trim(),
-  owner:String(f.get("owner")||"").trim(),area:String(f.get("area")||"").trim(),whatsapp:String(f.get("whatsapp")).trim()});
+  owner:String(f.get("owner")||"").trim(),market:String(f.get("market")||"").trim(),
+  area:String(f.get("area")||"").trim(),city:String(f.get("city")||"").trim(),
+  address:String(f.get("address")||"").trim(),whatsapp:String(f.get("whatsapp")).trim()});
  save();e.target.reset();render();toast(t("shopAdded"));document.getElementById("addshop").scrollIntoView({behavior:"smooth"});};
 $("#prodForm").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
  const shop=shopById(f.get("shopId"));
  state.prods.push({id:"u"+Date.now(),shop:f.get("shopId"),cat:f.get("cat"),ico:(CATS.find(c=>c.id===f.get("cat"))||{}).ico||"📦",
-  name:String(f.get("name")).trim(),price:Math.max(1,Number(f.get("price"))||0)});
+  name:String(f.get("name")).trim(),price:Math.max(1,Number(f.get("price"))||0),
+  photo:/^https:\/\//.test(String(f.get("photo")||"").trim())?String(f.get("photo")).trim():"",
+  sizes:String(f.get("sizes")||"").split(",").map(x=>x.trim()).filter(Boolean).slice(0,12),
+  colours:String(f.get("colours")||"").split(",").map(x=>x.trim()).filter(Boolean).slice(0,12)});
  save();e.target.reset();render();toast(t("prodAdded"));};
 $("#commForm").onsubmit=e=>{e.preventDefault();state.rate=Math.min(50,Math.max(0,Number($("#commRate").value)||0));save();renderAdmin();toast(t("rateSaved"));};
 $("#orderForm").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const items=cartItems();if(!items.length)return;
@@ -354,7 +464,7 @@ $("#orderForm").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);c
   const id="TR-"+new Date().getFullYear()+"-"+String(state.orders.length+1).padStart(4,"0");
   const order={id,date:new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata"}),shopId,shopName:s?nameOf(s):"",
    custName:String(f.get("name")).trim(),mobile:String(f.get("mobile")).trim(),address:String(f.get("address")).trim(),
-   pay:f.get("pay"),total,items:lines.map(x=>({name:nameOf(x.p),qty:x.qty,price:x.p.price}))};
+   pay:f.get("pay"),total,items:lines.map(x=>({name:nameOf(x.p)+(x.size?" ("+x.size+")":"")+(x.colour?" ["+colourLabel(x.colour)+"]":""),qty:x.qty,price:x.p.price}))};
   state.orders.push(order);made.push({order,shop:s});});
  state.cart={};save();renderCart();renderAdmin();
  $("#orderDone").innerHTML=made.map(({order,shop})=>{
@@ -367,6 +477,111 @@ $("#orderForm").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);c
   return `<div class="note ok"><b>${t("orderOk")} ${esc(order.id)}</b><br>${esc(order.shopName)} — ${money(order.total)}${wa}
    <button class="ghost" style="width:100%;margin-top:8px" onclick="navigator.clipboard&&navigator.clipboard.writeText(${JSON.stringify(text)});toast('${t("copied")}')">${t("copyOrder")}</button></div>`;}).join("");
  e.target.reset();};
+/* ---- 3D Trial: free CSS 3D, koi paid API nahi ---- */
+let trial={p:null,colour:"",size:"",rotY:-18,rotX:6,auto:true,raf:0};
+const DEFAULT_COLOURS=["#dc2626","#2563eb","#111827","#16a34a","#f59e0b","#db2777"];
+function trialColours(p){return (p.colours&&p.colours.length)?p.colours:DEFAULT_COLOURS;}
+function trialSizes(p){
+ if(p.sizes&&p.sizes.length)return p.sizes;
+ if(p.cat==="kapde")return ["S","M","L","XL"];
+ if(p.cat==="jute")return ["6","7","8","9","10"];
+ return [];}
+function sizeScale(p,size){
+ const list=trialSizes(p);if(!list.length||!size)return 1;
+ const i=list.indexOf(size);if(i<0)return 1;
+ return 0.88+ (list.length>1? i/(list.length-1):0.5)*0.26;}
+function shade(hex,f){ // rang halka/gehra
+ const m=/^#([0-9a-f]{6})$/i.exec(hex||"");if(!m)return hex;
+ const n=parseInt(m[1],16);
+ const c=v=>Math.max(0,Math.min(255,Math.round(v*f)));
+ return "#"+[c(n>>16&255),c(n>>8&255),c(n&255)].map(v=>v.toString(16).padStart(2,"0")).join("");}
+function garmentSVG(p,colour){
+ const dark=shade(colour,0.72),light=shade(colour,1.25);
+ const mannequin=`<g opacity="0.35" fill="#a8a29e">
+   <circle cx="105" cy="34" r="17"/><path d="M88 54 q17-8 34 0 l6 78 -12 0 -3-58 -2 120 -12 0 -2-74 -2 74 -12 0 -2-120 -3 58 -12 0 z"/></g>`;
+ if(p.cat==="kapde"&&/जींस|jeans|पैंट|pant/i.test((p.hi||"")+(p.en||"")+(p.name||""))){
+  return `<svg viewBox="0 0 210 270">${mannequin}
+   <path d="M72 108 h66 l8 128 h-30 l-11-92 -11 92 h-30 z" fill="${colour}" stroke="${dark}" stroke-width="3"/>
+   <path d="M72 108 h66 v14 h-66 z" fill="${dark}"/><path d="M105 122 v22" stroke="${dark}" stroke-width="3"/>
+   <path d="M78 130 q10 8 20 2 M132 130 q-10 8-20 2" stroke="${light}" fill="none" stroke-width="3"/></svg>`;}
+ if(p.cat==="kapde"){
+  return `<svg viewBox="0 0 210 270">${mannequin}
+   <path d="M78 62 q27 14 54 0 l34 26 -18 26 -12-9 v86 h-62 v-86 l-12 9 -18-26 z" fill="${colour}" stroke="${dark}" stroke-width="3" stroke-linejoin="round"/>
+   <path d="M84 64 q21 12 42 0 q-4 14-21 14 q-17 0-21-14" fill="${dark}"/>
+   <path d="M74 176 h62 M74 186 h62" stroke="${light}" stroke-width="3"/></svg>`;}
+ if(p.cat==="jute"){
+  return `<svg viewBox="0 0 210 270">
+   <g opacity="0.35" fill="#a8a29e"><path d="M92 20 h26 l4 96 44 22 q14 8 6 20 h-84 q-8-12 2-24 l6-52 z"/></g>
+   <path d="M38 196 q-4-34 22-44 l34-16 q14-6 26 2 l44 26 q16 10 12 32 z" fill="${colour}" stroke="${dark}" stroke-width="3" stroke-linejoin="round"/>
+   <path d="M34 196 h146 v16 q0 8-10 8 h-126 q-10 0-10-10 z" fill="#f8fafc" stroke="#d6d3d1" stroke-width="3"/>
+   <path d="M34 206 h146" stroke="${dark}" stroke-width="4"/>
+   <path d="M84 150 l14 10 M96 140 l14 10 M108 132 l14 10" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/></svg>`;}
+ const photo=p.photo&&/^https:\/\//.test(p.photo)
+  ?`<image href="${esc(p.photo)}" x="55" y="70" width="100" height="100" preserveAspectRatio="xMidYMid slice"/>`
+  :`<text x="105" y="150" font-size="72" text-anchor="middle">${p.ico||"📦"}</text>`;
+ return `<svg viewBox="0 0 210 270">
+  <rect x="48" y="58" width="114" height="150" rx="14" fill="${colour}" stroke="${dark}" stroke-width="3"/>
+  <rect x="48" y="58" width="114" height="34" rx="14" fill="${dark}"/>
+  ${photo}
+  <rect x="68" y="222" width="74" height="10" rx="5" fill="${light}"/></svg>`;}
+function renderTrialScene(){
+ const p=trial.p;if(!p)return;
+ const scale=sizeScale(p,trial.size);
+ let layers="";
+ for(let i=5;i>=0;i--){
+  layers+=`<div class="layer" style="transform:translateZ(${-i*7}px) scale(${scale});opacity:${1-i*0.13};filter:brightness(${1-i*0.09})">${garmentSVG(p,trial.colour)}</div>`;}
+ $("#trialScene").innerHTML=layers;
+ $("#trialScene").style.transform=`rotateX(${trial.rotX}deg) rotateY(${trial.rotY}deg)`;
+ $("#rotateBtn").textContent=trial.auto?t("rotateOn"):t("rotateOff");
+}
+function trialLoop(){
+ cancelAnimationFrame(trial.raf);
+ const step=()=>{if(!$("#trialModal").classList.contains("open"))return;
+  if(trial.auto&&!trial.dragging){trial.rotY=(trial.rotY+0.7)%360;renderTrialScene();}
+  trial.raf=requestAnimationFrame(step);};
+ trial.raf=requestAnimationFrame(step);}
+window.openTrial=id=>{
+ const p=prodById(id);if(!p)return;
+ trial.p=p;trial.colour=trialColours(p)[0];trial.size=trialSizes(p)[Math.min(1,trialSizes(p).length-1)]||"";
+ trial.rotY=-18;trial.rotX=6;trial.auto=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const s=shopById(p.shop);
+ $("#trialTitle").textContent="🧍 "+nameOf(p);
+ $("#trialShop").textContent=(s?nameOf(s):"")+(s&&shopMarket(s)?" · 📍 "+shopMarket(s):"");
+ $("#trialPrice").textContent=money(p.price);
+ $("#trialColours").innerHTML=trialColours(p).map(c=>
+  /^#[0-9a-f]{6}$/i.test(c)
+   ?`<button class="swatch ${c===trial.colour?"on":""}" style="background:${c}" title="${esc(colourLabel(c))}" aria-label="${esc(colourLabel(c))}" onclick="setTrialColour('${c}')"></button>`
+   :`<button class="sizebtn ${c===trial.colour?"on":""}" onclick="setTrialColour(${JSON.stringify(c)})">${esc(c)}</button>`).join("");
+ const sizes=trialSizes(p);
+ $("#trialSizes").innerHTML=sizes.length?sizes.map(z=>
+  `<button class="chip sizebtn ${z===trial.size?"on":""}" onclick="setTrialSize(${JSON.stringify(z)})">${esc(z)}</button>`).join("")
+  :`<span class="muted">${t("noSize")}</span>`;
+ $("#trialModal").classList.add("open");
+ renderTrialScene();trialLoop();};
+window.setTrialColour=c=>{trial.colour=c;openTrialKeep();};
+window.setTrialSize=z=>{trial.size=z;openTrialKeep();};
+function openTrialKeep(){const p=trial.p,c=trial.colour,z=trial.size,ry=trial.rotY;
+ openTrial(p.id);trial.colour=c;trial.size=z;trial.rotY=ry;
+ document.querySelectorAll("#trialColours .swatch,#trialColours .sizebtn").forEach(b=>
+  b.classList.toggle("on",b.title===colourLabel(c)||b.textContent===c));
+ document.querySelectorAll("#trialSizes .sizebtn").forEach(b=>
+  b.classList.toggle("on",b.textContent===z));
+ renderTrialScene();}
+function closeTrial(){$("#trialModal").classList.remove("open");cancelAnimationFrame(trial.raf);}
+$("#closeTrial").onclick=$("#trialScrim").onclick=closeTrial;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTrial();});
+$("#rotateBtn").onclick=()=>{trial.auto=!trial.auto;renderTrialScene();};
+$("#trialAdd").onclick=()=>{if(!trial.p)return;
+ addCart(trial.p.id,trial.colour,trial.size);closeTrial();
+ $("#cartDrawer").classList.add("open");renderCart();};
+(()=>{const stage=$("#trialStage");let lx=0,ly=0;
+ stage.addEventListener("pointerdown",e=>{trial.dragging=true;lx=e.clientX;ly=e.clientY;
+  stage.setPointerCapture&&stage.setPointerCapture(e.pointerId);});
+ stage.addEventListener("pointermove",e=>{if(!trial.dragging)return;
+  trial.rotY+=(e.clientX-lx)*0.55;trial.rotX=Math.max(-28,Math.min(28,trial.rotX-(e.clientY-ly)*0.35));
+  lx=e.clientX;ly=e.clientY;renderTrialScene();});
+ const end=()=>{trial.dragging=false;};
+ stage.addEventListener("pointerup",end);stage.addEventListener("pointercancel",end);})();
 render();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>

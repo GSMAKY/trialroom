@@ -5,7 +5,7 @@ kar baad me online order kar deta hai — Trial Room me poore bazaar ki dukaanen
 ek website par hain, graahak wahi se order karta hai aur order seedha usi
 dukaan ke WhatsApp par jaata hai.
 
-## Kya hai (v1.0.0, 27 Dec 2026)
+## Kya hai (v1.0.1, 27 Dec 2026)
 
 - Homepage Hindi/English toggle ke saath, mobile-first look, bottom navigation
 - Dukaanen list — abhi 6 DEMO dukaanen saaf DEMO label ke saath (asal dukaanen nahi)
@@ -30,12 +30,12 @@ dukaan ke WhatsApp par jaata hai.
 - Website par koi sampark number nahi hai.
 - Kamai commission ya dukaan shulk se hogi, jab asal dukaanen aur graahak
   judenge. Koi kamai ki guarantee nahi hai.
-- APK website (trialroom.vercel.app) kholta hai, isliye internet chahiye.
+- APK website (trialroom-zeta.vercel.app) kholta hai, isliye internet chahiye.
   Asal phone par test abhi baki hai.
 
 ## APK
 
-- Package: `com.trialroom.app`, version 1.0.0 (versionCode 1)
+- Package: `com.trialroom.app`, version 1.0.1 (versionCode 2)
 - Internet permission sirf website kholne ke liye; WhatsApp link bahari app me khulta hai
 - Signing key: `src-android/trialroom-release.keystore` (alag key) aur
   `src-android/.keystore-pass` — **dono kabhi upload mat karo** (.gitignore me hain).
@@ -51,4 +51,4 @@ nahi, APK size/SHA milan, manifest, permission).
 
 Static site hai: `index.html`, `manifest.webmanifest`, `sw.js`, `icon.svg`,
 `icon-192.png`, `icon-512.png`, `vercel.json`, `download/TrialRoom.apk`.
-Naam chahiye: `trialroom.vercel.app` (milna deploy ke samay pakka hoga).
+Live: https://trialroom-zeta.vercel.app (trialroom.vercel.app kisi aur ka tha).

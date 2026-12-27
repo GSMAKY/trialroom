@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="hi-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trial Room — Apne Bazaar Ki Dukaanen Online</title>
+<meta name="description" content="Trial Room: apne bazaar ki dukaanen ek website par. Samaan dekho, cart me dalo, order dukaan ke WhatsApp par bhejo.">
+<meta name="theme-color" content="#7c2d12">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:#fff7ed;color:#292524;padding-bottom:76px}
+header{position:sticky;top:0;z-index:30;background:linear-gradient(120deg,#7c2d12,#b45309);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 12px #0003}
+.logo{font-size:26px}.brand{font-weight:900;font-size:21px;line-height:1}.tag{font-size:11px;opacity:.9}
+.spacer{flex:1}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 14px;font-weight:700}
+.btn{background:#ea580c;color:#fff}.btn:active{transform:scale(.98)}
+.btn2{background:#fff;color:#9a3412}.ghost{background:#ffedd5;color:#9a3412}
+.lang{background:#ffffff2b;color:#fff;padding:8px 11px}
+main{max-width:1080px;margin:auto;padding:14px}
+.hero{background:linear-gradient(135deg,#9a3412,#ea580c 55%,#f59e0b);color:#fff;border-radius:22px;padding:24px 18px;box-shadow:0 10px 28px #9a341233}
+.hero h1{margin:0 0 8px;font-size:clamp(25px,6vw,42px);line-height:1.15}
+.hero p{margin:0 0 16px;max-width:640px;line-height:1.55}
+.search{display:flex;gap:8px}.search input{flex:1}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #fed7aa;border-radius:12px;font:inherit;background:#fff;color:#292524}
+input:focus,select:focus,textarea:focus{outline:3px solid #fdba7466;border-color:#ea580c}
+h2{margin:28px 0 6px;font-size:23px}.sub{color:#78716c;margin:0 0 14px;line-height:1.5}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.chip{white-space:nowrap;background:#fff;border:1.5px solid #fed7aa;color:#9a3412}
+.chip.on{background:#ea580c;color:#fff;border-color:#ea580c}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #ffedd5;border-radius:18px;padding:14px;box-shadow:0 3px 14px #9a341214;position:relative}
+.card .ico{font-size:42px;line-height:1.1}
+.card h3{margin:8px 0 4px;font-size:16px}.muted{color:#78716c;font-size:13px;line-height:1.45}
+.price{font-weight:900;font-size:18px;color:#9a3412}.mrp{text-decoration:line-through;color:#a8a29e;font-size:13px;margin-left:5px}
+.demo{position:absolute;top:10px;right:10px;background:#dc2626;color:#fff;font-size:10px;font-weight:900;padding:3px 7px;border-radius:99px;letter-spacing:.5px}
+.newbadge{background:#16a34a}
+.card button{width:100%;margin-top:10px}
+.shopcard .ico{font-size:36px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.step{background:#fff;border-radius:18px;padding:16px;border:1px solid #ffedd5}.step b{font-size:28px}
+form.card{display:grid;gap:10px}label{font-size:13px;font-weight:700;color:#57534e;display:grid;gap:5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.two{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}
+.note{background:#fef3c7;border:1px solid #fcd34d;border-radius:14px;padding:12px 14px;line-height:1.55;font-size:14px}
+.ok{background:#dcfce7;border-color:#86efac}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 7px;border-bottom:1px solid #ffedd5;text-align:left;vertical-align:top}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:#fff;border-radius:16px;padding:15px;border:1px solid #ffedd5}.stat b{font-size:24px;display:block;color:#9a3412}
+#cartDrawer{position:fixed;inset:0;z-index:50;display:none}
+#cartDrawer.open{display:block}
+.scrim{position:absolute;inset:0;background:#0008}
+.drawer{position:absolute;right:0;top:0;bottom:0;width:min(430px,94vw);background:#fff7ed;overflow-y:auto;padding:16px;box-shadow:-8px 0 30px #0004}
+.cartline{display:flex;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:11px;margin-bottom:9px;border:1px solid #ffedd5}
+.qty{display:flex;align-items:center;gap:7px}.qty button{padding:5px 11px;background:#ffedd5;color:#9a3412}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid #fed7aa;display:flex;justify-content:space-around;padding:7px 4px calc(7px + env(safe-area-inset-bottom))}
+nav.bottom a{color:#78716c;text-decoration:none;font-size:11px;font-weight:700;text-align:center;padding:3px 7px;border-radius:10px}
+nav.bottom a span{display:block;font-size:20px}
+footer{color:#78716c;text-align:center;padding:28px 14px 10px;font-size:13px;line-height:1.6}
+.wa{background:#16a34a;color:#fff;width:100%;margin-top:8px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;z-index:60;background:#292524;color:#fff;padding:11px 16px;border-radius:99px;display:none;max-width:92vw;text-align:center}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🛍️</div>
+  <div><div class="brand">Trial Room</div><div class="tag" data-i="tag"></div></div>
+  <div class="spacer"></div>
+  <button class="lang" id="langBtn" aria-label="Language">English</button>
+  <button class="btn2" id="cartBtn">🛒 <span data-i="cart"></span> (<span id="cartCount">0</span>)</button>
+</header>
+
+<main>
+<section class="hero">
+  <h1 data-i="heroH"></h1>
+  <p data-i="heroP"></p>
+  <div class="search">
+    <input id="search" type="search" autocomplete="off">
+    <button class="btn2" id="searchBtn" data-i="searchBtn"></button>
+  </div>
+</section>
+
+<section id="shops">
+  <h2 data-i="shopsH"></h2><p class="sub" data-i="shopsP"></p>
+  <div class="grid" id="shopGrid"></div>
+</section>
+
+<section id="products">
+  <h2 data-i="prodH"></h2><p class="sub" data-i="prodP"></p>
+  <div class="chips" id="catChips"></div>
+  <div class="grid" id="prodGrid"></div>
+  <p class="muted" id="noProd" style="display:none"></p>
+</section>
+
+<section id="how">
+  <h2 data-i="howH"></h2><p class="sub" data-i="howP"></p>
+  <div class="steps">
+    <div class="step"><b>1️⃣</b><h3 data-i="s1h"></h3><p class="muted" data-i="s1p"></p></div>
+    <div class="step"><b>2️⃣</b><h3 data-i="s2h"></h3><p class="muted" data-i="s2p"></p></div>
+    <div class="step"><b>3️⃣</b><h3 data-i="s3h"></h3><p class="muted" data-i="s3p"></p></div>
+    <div class="step"><b>4️⃣</b><h3 data-i="s4h"></h3><p class="muted" data-i="s4p"></p></div>
+  </div>
+  <div class="note" style="margin-top:14px" data-i="earnNote"></div>
+</section>
+
+<section id="app">
+  <h2 data-i="appH"></h2><p class="sub" data-i="appP"></p>
+  <div class="card">
+    <p style="margin:0 0 6px"><b>Trial Room Android App — v1.0.0</b></p>
+    <p class="muted" style="margin:0 0 12px"><span data-i="size"></span>: 12.5 KB<br>SHA-256: <span style="word-break:break-all">d7369f3b0a6c47f6890f980c45b03f8174acdc19ddd86bc276bf31965e5bc58d</span></p>
+    <a href="download/TrialRoom.apk" download><button class="btn" style="width:100%" data-i="apkBtn"></button></a>
+    <div class="note" style="margin-top:12px" data-i="apkWarn"></div>
+  </div>
+</section>
+
+<section id="addshop">
+  <h2 data-i="addH"></h2><p class="sub" data-i="addP"></p>
+  <form class="card" id="shopForm">
+    <div class="two">
+      <label><span data-i="fShop"></span><input name="name" required maxlength="60"></label>
+      <label><span data-i="fOwner"></span><input name="owner" maxlength="60"></label>
+    </div>
+    <div class="two">
+      <label><span data-i="fCat"></span><select name="cat" id="shopCat"></select></label>
+      <label><span data-i="fArea"></span><input name="area" maxlength="80"></label>
+    </div>
+    <label><span data-i="fWa"></span><input name="whatsapp" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" required></label>
+    <p class="muted" style="margin:0" data-i="waHint"></p>
+    <button class="btn" data-i="addBtn"></button>
+  </form>
+  <form class="card" id="prodForm" style="margin-top:14px">
+    <h3 style="margin:0" data-i="addProdH"></h3>
+    <div class="two">
+      <label><span data-i="fShopSel"></span><select name="shopId" id="prodShop"></select></label>
+      <label><span data-i="fProd"></span><input name="name" required maxlength="70"></label>
+    </div>
+    <div class="two">
+      <label><span data-i="fPrice"></span><input name="price" type="number" min="1" max="1000000" required></label>
+      <label><span data-i="fCat"></span><select name="cat" id="prodCat"></select></label>
+    </div>
+    <button class="ghost" data-i="addProdBtn"></button>
+  </form>
+</section>
+
+<section id="admin">
+  <h2 data-i="adminH"></h2><p class="sub" data-i="adminP"></p>
+  <div class="note" data-i="demoNote"></div>
+  <div class="stats" style="margin-top:14px">
+    <div class="stat"><span class="muted" data-i="stOrders"></span><b id="stOrders">0</b></div>
+    <div class="stat"><span class="muted" data-i="stSales"></span><b id="stSales">₹0</b></div>
+    <div class="stat"><span class="muted" data-i="stComm"></span><b id="stComm">₹0</b></div>
+    <div class="stat"><span class="muted" data-i="stPayout"></span><b id="stPayout">₹0</b></div>
+  </div>
+  <form class="card" id="commForm" style="margin-top:14px">
+    <label><span data-i="commRate"></span><input name="rate" id="commRate" type="number" min="0" max="50" step="0.5"></label>
+    <p class="muted" style="margin:0" id="commExample"></p>
+    <button class="ghost" data-i="saveRate"></button>
+  </form>
+  <div class="card" style="margin-top:14px;overflow-x:auto">
+    <h3 style="margin-top:0" data-i="ordersH"></h3>
+    <div id="orderTable"></div>
+  </div>
+</section>
+</main>
+
+<footer><b>Trial Room</b><br><span data-i="foot"></span></footer>
+
+<nav class="bottom">
+  <a href="#shops"><span>🏪</span><span data-i="nShops"></span></a>
+  <a href="#products"><span>🧺</span><span data-i="nProd"></span></a>
+  <a href="#addshop"><span>➕</span><span data-i="nAdd"></span></a>
+  <a href="#admin"><span>📊</span><span data-i="nAdmin"></span></a>
+</nav>
+
+<div id="cartDrawer" role="dialog" aria-modal="true">
+  <div class="scrim" id="scrim"></div>
+  <div class="drawer">
+    <div style="display:flex;align-items:center"><h2 style="margin:0" data-i="cartH"></h2><div class="spacer"></div>
+    <button class="ghost" id="closeCart">✕</button></div>
+    <div id="cartLines" style="margin-top:14px"></div>
+    <p class="price" id="cartTotal"></p>
+    <form id="orderForm" style="display:grid;gap:10px;margin-top:10px">
+      <label><span data-i="fName"></span><input name="name" required maxlength="60" autocomplete="name"></label>
+      <label><span data-i="fMobile"></span><input name="mobile" required inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" autocomplete="tel"></label>
+      <label><span data-i="fAddr"></span><textarea name="address" required rows="3" maxlength="300"></textarea></label>
+      <label><span data-i="fPay"></span><select name="pay"><option value="cod" data-i="payCod"></option><option value="upi" data-i="payUpi"></option></select></label>
+      <button class="btn" data-i="placeOrder"></button>
+    </form>
+    <div id="orderDone" style="margin-top:14px"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const CATS=[
+ {id:"kapde",ico:"👕",hi:"कपड़े",en:"Clothes"},
+ {id:"jute",ico:"👟",hi:"जूते-चप्पल",en:"Footwear"},
+ {id:"mobile",ico:"📱",hi:"मोबाइल सामान",en:"Mobile Items"},
+ {id:"kirana",ico:"🛒",hi:"किराना",en:"Grocery"},
+ {id:"electronics",ico:"🔌",hi:"इलेक्ट्रॉनिक्स",en:"Electronics"},
+ {id:"shringaar",ico:"💄",hi:"श्रृंगार",en:"Beauty"},
+ {id:"ghar",ico:"🏠",hi:"घर का सामान",en:"Home Items"}];
+const DEMO_SHOPS=[
+ {id:"d1",demo:1,ico:"👕",cat:"kapde",hi:"डेमो कपड़ा दुकान",en:"Demo Clothes Shop",areaHi:"डेमो बाज़ार",areaEn:"Demo Bazaar",whatsapp:""},
+ {id:"d2",demo:1,ico:"👟",cat:"jute",hi:"डेमो जूता दुकान",en:"Demo Footwear Shop",areaHi:"डेमो बाज़ार",areaEn:"Demo Bazaar",whatsapp:""},
+ {id:"d3",demo:1,ico:"📱",cat:"mobile",hi:"डेमो मोबाइल दुकान",en:"Demo Mobile Shop",areaHi:"डेमो बाज़ार",areaEn:"Demo Bazaar",whatsapp:""},
+ {id:"d4",demo:1,ico:"🛒",cat:"kirana",hi:"डेमो किराना दुकान",en:"Demo Grocery Shop",areaHi:"डेमो बाज़ार",areaEn:"Demo Bazaar",whatsapp:""},
+ {id:"d5",demo:1,ico:"🔌",cat:"electronics",hi:"डेमो इलेक्ट्रॉनिक्स दुकान",en:"Demo Electronics Shop",areaHi:"डेमो बाज़ार",areaEn:"Demo Bazaar",whatsapp:""},
+ {id:"d6",demo:1,ico:"💄",cat:"shringaar",hi:"डेमो श्रृंगार दुकान",en:"Demo Beauty Shop",areaHi:"डेमो बाज़ार",areaEn:"Demo Bazaar",whatsapp:""}];
+const DEMO_PRODS=[
+ {id:"p1",shop:"d1",cat:"kapde",ico:"👕",hi:"डेमो टी-शर्ट",en:"Demo T-Shirt",price:399,mrp:599},
+ {id:"p2",shop:"d1",cat:"kapde",ico:"👖",hi:"डेमो जींस",en:"Demo Jeans",price:899,mrp:1299},
+ {id:"p3",shop:"d2",cat:"jute",ico:"👟",hi:"डेमो स्पोर्ट्स जूते",en:"Demo Sports Shoes",price:999,mrp:1499},
+ {id:"p4",shop:"d2",cat:"jute",ico:"🩴",hi:"डेमो चप्पल",en:"Demo Slippers",price:249,mrp:349},
+ {id:"p5",shop:"d3",cat:"mobile",ico:"🎧",hi:"डेमो ईयरबड्स",en:"Demo Earbuds",price:1299,mrp:1999},
+ {id:"p6",shop:"d3",cat:"mobile",ico:"🔋",hi:"डेमो पावर बैंक",en:"Demo Power Bank",price:899,mrp:1299},
+ {id:"p7",shop:"d4",cat:"kirana",ico:"🍚",hi:"डेमो चावल 5 किलो",en:"Demo Rice 5 kg",price:325,mrp:375},
+ {id:"p8",shop:"d4",cat:"kirana",ico:"🫘",hi:"डेमो दाल 1 किलो",en:"Demo Dal 1 kg",price:145,mrp:170},
+ {id:"p9",shop:"d5",cat:"electronics",ico:"💡",hi:"डेमो एलईडी बल्ब",en:"Demo LED Bulb",price:149,mrp:220},
+ {id:"p10",shop:"d5",cat:"electronics",ico:"🌀",hi:"डेमो टेबल पंखा",en:"Demo Table Fan",price:1499,mrp:1999},
+ {id:"p11",shop:"d6",cat:"shringaar",ico:"🧴",hi:"डेमो शैम्पू",en:"Demo Shampoo",price:199,mrp:260},
+ {id:"p12",shop:"d6",cat:"shringaar",ico:"💄",hi:"डेमो लिपस्टिक",en:"Demo Lipstick",price:299,mrp:450}];
+const T={
+hi:{tag:"अपने बाज़ार की दुकानें ऑनलाइन",cart:"टोकरी",heroH:"दुकान पर देखा, अब घर बैठे मँगाओ",heroP:"पूरे बाज़ार की दुकानें एक ही जगह। सामान चुनो, टोकरी में डालो और ऑर्डर सीधे दुकान के WhatsApp पर भेजो। दुकान वाला सामान घर तक पहुँचाएगा या दुकान से ले जाना होगा — यह दुकान से तय होगा।",searchBtn:"खोजो",searchPh:"सामान या दुकान खोजो…",
+shopsH:"बाज़ार की दुकानें",shopsP:"नीचे डेमो दुकानें उदाहरण के लिए हैं। असली दुकानें जुड़ने पर यहाँ दिखेंगी।",prodH:"सामान",prodP:"श्रेणी चुनो या खोजो। दाम डेमो सामान के उदाहरण हैं।",all:"सब",addCart:"टोकरी में डालो",noProd:"कोई सामान नहीं मिला। दूसरा नाम या श्रेणी आज़माओ।",
+howH:"यह कैसे काम करता है",howP:"ग्राहक दुकान पर सामान देख-परखकर बाद में ऑनलाइन मँगा लेता है — वही ऑर्डर अब अपने बाज़ार की दुकान को मिले, यही Trial Room का विचार है।",
+s1h:"दुकानें जुड़ें",s1p:"बाज़ार की हर दुकान अपना नाम, सामान और WhatsApp नंबर यहाँ जोड़े।",s2h:"ग्राहक ऑर्डर करे",s2p:"ग्राहक सामान चुनकर नाम, मोबाइल और पता भरे।",s3h:"ऑर्डर WhatsApp पर",s3p:"ऑर्डर सीधे उसी दुकान के WhatsApp पर जाए, बीच में कोई नहीं।",s4h:"दुकान पहुँचाए",s4p:"दुकान सामान पहुँचाए या ग्राहक दुकान से ले जाए, पैसा दुकान को मिले।",
+earnNote:"कमाई का तरीका: हर ऑर्डर पर छोटा कमीशन या दुकान से मासिक शुल्क — दर नीचे एडमिन में तय होती है। कमाई ग्राहकों और दुकानों के जुड़ने पर निर्भर है, कोई गारंटी नहीं है।",
+appH:"Android ऐप",appP:"वेबसाइट फोन ऐप की तरह भी चलेगी। नीचे से APK लगाओ या ब्राउज़र से होम स्क्रीन पर जोड़ो।",size:"आकार",apkBtn:"⬇ Android APK डाउनलोड करो",apkWarn:"⚠ APK वेबसाइट से सीधे लगेगा, Play Store से नहीं। फोन \"अज्ञात ऐप\" (unknown apps) की चेतावनी दिखाएगा — लगाना है या नहीं, यह तुम्हारा फैसला है। ऐप में यही वेबसाइट खुलेगी, इसलिए इंटरनेट चाहिए।",
+addH:"अपनी दुकान जोड़ो",addP:"दुकान का नाम और WhatsApp नंबर भरो। ऑर्डर उसी नंबर पर आएँगे। यह जानकारी अभी इसी फोन/ब्राउज़र में रहती है — सबके लिए लाइव करने के लिए ऑनलाइन डेटाबेस जोड़ना होगा।",fShop:"दुकान का नाम",fOwner:"मालिक का नाम",fCat:"श्रेणी",fArea:"बाज़ार / इलाका",fWa:"दुकान का WhatsApp नंबर (10 अंक)",waHint:"नंबर सही भरो — ग्राहक का ऑर्डर इसी नंबर पर WhatsApp से आएगा।",addBtn:"दुकान जोड़ो",
+addProdH:"दुकान में सामान जोड़ो",fShopSel:"दुकान चुनो",fProd:"सामान का नाम",fPrice:"दाम (₹)",addProdBtn:"सामान जोड़ो",
+adminH:"एडमिन — कमीशन का हिसाब",adminP:"इस फोन/ब्राउज़र पर आए ऑर्डरों का हिसाब। कमीशन की दर बदलकर देखो कि हर बिक्री पर कितना मिलेगा।",demoNote:"⚠ ऊपर की दुकानें और सामान डेमो उदाहरण हैं, असली दुकानें या असली ऑर्डर नहीं। असली दुकानें जुड़ने पर हिसाब असली ऑर्डरों पर होगा।",
+stOrders:"कुल ऑर्डर",stSales:"कुल बिक्री",stComm:"कमीशन",stPayout:"दुकानों को मिलेगा",commRate:"कमीशन दर (%)",saveRate:"दर सहेजो",ordersH:"ऑर्डर सूची",noOrders:"अभी कोई ऑर्डर नहीं। टोकरी से एक ऑर्डर करके देखो — हिसाब यहाँ दिखेगा।",
+thOrder:"ऑर्डर",thShop:"दुकान",thTotal:"रकम",thComm:"कमीशन",thCust:"ग्राहक",
+nShops:"दुकानें",nProd:"सामान",nAdd:"दुकान जोड़ो",nAdmin:"एडमिन",foot:"अपने बाज़ार की दुकानें, एक ही जगह। डेमो दुकानें उदाहरण मात्र हैं।",
+cartH:"तुम्हारी टोकरी",cartEmpty:"टोकरी खाली है। सामान चुनकर डालो।",total:"कुल",fName:"तुम्हारा नाम",fMobile:"मोबाइल नंबर (10 अंक)",fAddr:"पूरा पता",fPay:"पैसे कैसे दोगे",payCod:"सामान मिलने पर नकद",payUpi:"UPI से दुकान को",placeOrder:"ऑर्डर करो",
+orderOk:"✅ ऑर्डर बन गया",orderWa:"WhatsApp पर दुकान को भेजो",noWa:"इस दुकान का WhatsApp नंबर अभी जुड़ा नहीं है (डेमो दुकान)। ऑर्डर यहाँ सहेज लिया गया है — असली दुकान जुड़ने पर ऑर्डर सीधे उसके WhatsApp पर जाएगा।",copyOrder:"ऑर्डर की नकल करो",copied:"नकल हो गई",added:"टोकरी में डल गया",shopAdded:"दुकान जुड़ गई — अब उसमें सामान जोड़ो",prodAdded:"सामान जुड़ गया",rateSaved:"कमीशन दर सहेज ली",demoBadge:"DEMO",newBadge:"नई दुकान",example:"उदाहरण"},
+en:{tag:"Your bazaar shops, online",cart:"Cart",heroH:"Seen it in the shop? Order it from home",heroP:"Every shop of the bazaar in one place. Pick items, add to cart and send the order straight to the shop on WhatsApp. Delivery or pickup is decided with the shop.",searchBtn:"Search",searchPh:"Search items or shops…",
+shopsH:"Bazaar shops",shopsP:"The shops below are demo examples. Real shops will appear here once they join.",prodH:"Products",prodP:"Pick a category or search. Prices shown are demo examples.",all:"All",addCart:"Add to cart",noProd:"No product found. Try another name or category.",
+howH:"How it works",howP:"Customers try things in a shop and later order online — Trial Room makes sure that order goes to your own bazaar shop.",
+s1h:"Shops join",s1p:"Each bazaar shop adds its name, products and WhatsApp number.",s2h:"Customer orders",s2p:"The customer picks items and fills name, mobile and address.",s3h:"Order on WhatsApp",s3p:"The order goes straight to that shop's WhatsApp.",s4h:"Shop delivers",s4p:"The shop delivers or the customer picks up, and pays the shop.",
+earnNote:"Earning model: a small commission per order or a monthly shop fee — the rate is set in Admin below. Earnings depend on shops and customers joining; nothing is guaranteed.",
+appH:"Android app",appP:"Use it like a phone app. Install the APK below or add this site to your home screen.",size:"Size",apkBtn:"⬇ Download Android APK",apkWarn:"⚠ The APK installs directly from this website, not the Play Store. Your phone will show an \"unknown apps\" warning — installing is your choice. The app opens this website, so internet is needed.",
+addH:"Add your shop",addP:"Fill the shop name and WhatsApp number. Orders will arrive on that number. For now this stays in this phone/browser — a live database is needed to show it to everyone.",fShop:"Shop name",fOwner:"Owner name",fCat:"Category",fArea:"Bazaar / area",fWa:"Shop WhatsApp number (10 digits)",waHint:"Fill it correctly — customer orders will come to this number on WhatsApp.",addBtn:"Add shop",
+addProdH:"Add a product to a shop",fShopSel:"Choose shop",fProd:"Product name",fPrice:"Price (₹)",addProdBtn:"Add product",
+adminH:"Admin — commission account",adminP:"Orders placed on this phone/browser. Change the commission rate to see earnings per sale.",demoNote:"⚠ The shops and products above are demo examples, not real shops or real orders. Once real shops join, this account runs on real orders.",
+stOrders:"Total orders",stSales:"Total sales",stComm:"Commission",stPayout:"Shops receive",commRate:"Commission rate (%)",saveRate:"Save rate",ordersH:"Order list",noOrders:"No orders yet. Place one from the cart — the account will show here.",
+thOrder:"Order",thShop:"Shop",thTotal:"Amount",thComm:"Commission",thCust:"Customer",
+nShops:"Shops",nProd:"Products",nAdd:"Add shop",nAdmin:"Admin",foot:"Your bazaar shops in one place. Demo shops are examples only.",
+cartH:"Your cart",cartEmpty:"Cart is empty. Pick some products.",total:"Total",fName:"Your name",fMobile:"Mobile number (10 digits)",fAddr:"Full address",fPay:"How will you pay",payCod:"Cash on delivery",payUpi:"UPI to the shop",placeOrder:"Place order",
+orderOk:"✅ Order created",orderWa:"Send to shop on WhatsApp",noWa:"This shop has no WhatsApp number yet (demo shop). The order is saved here — once a real shop joins, orders go straight to its WhatsApp.",copyOrder:"Copy order",copied:"Copied",added:"Added to cart",shopAdded:"Shop added — now add its products",prodAdded:"Product added",rateSaved:"Commission rate saved",demoBadge:"DEMO",newBadge:"New shop",example:"Example"}};
+let lang=localStorage.getItem("trialroom_lang")||"hi";
+let state=JSON.parse(localStorage.getItem("trialroom_v1")||"{}");
+state.shops=state.shops||[];state.prods=state.prods||[];state.orders=state.orders||[];
+state.cart=state.cart||{};state.rate=(state.rate==null?5:state.rate);
+let activeCat="all",query="";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
+const t=k=>T[lang][k]||k;
+const shops=()=>DEMO_SHOPS.concat(state.shops);
+const prods=()=>DEMO_PRODS.concat(state.prods);
+const shopById=id=>shops().find(s=>s.id===id);
+const prodById=id=>prods().find(p=>p.id===id);
+const nameOf=o=>lang==="hi"?(o.hi||o.name):(o.en||o.name);
+function save(){localStorage.setItem("trialroom_v1",JSON.stringify(state));}
+function toast(msg){const el=$("#toast");el.textContent=msg;el.style.display="block";setTimeout(()=>el.style.display="none",2200);}
+function catName(id){const c=CATS.find(x=>x.id===id);return c?(c.ico+" "+(lang==="hi"?c.hi:c.en)):id;}
+function renderStatic(){
+ document.documentElement.lang=lang==="hi"?"hi-IN":"en-IN";
+ document.querySelectorAll("[data-i]").forEach(el=>{el.textContent=t(el.dataset.i);});
+ $("#langBtn").textContent=lang==="hi"?"English":"हिंदी";
+ $("#search").placeholder=t("searchPh");
+ const opts=CATS.map(c=>`<option value="${c.id}">${esc(catName(c.id))}</option>`).join("");
+ $("#shopCat").innerHTML=opts;$("#prodCat").innerHTML=opts;
+ $("#prodShop").innerHTML=shops().map(s=>`<option value="${s.id}">${esc(nameOf(s))}${s.demo?" (DEMO)":""}</option>`).join("");
+ $("#commRate").value=state.rate;
+}
+function renderShops(){
+ $("#shopGrid").innerHTML=shops().map(s=>`<div class="card shopcard">
+  <span class="demo ${s.demo?"":"newbadge"}">${s.demo?t("demoBadge"):t("newBadge")}</span>
+  <div class="ico">${s.ico||"🏪"}</div><h3>${esc(nameOf(s))}</h3>
+  <p class="muted">${esc(catName(s.cat))}<br>${esc(lang==="hi"?(s.areaHi||s.area||""):(s.areaEn||s.area||""))}</p>
+  <button class="ghost" onclick="filterShop('${s.id}')">${t("prodH")} →</button></div>`).join("");
+}
+function renderChips(){
+ $("#catChips").innerHTML=[`<button class="chip ${activeCat==="all"?"on":""}" onclick="setCat('all')">🧺 ${t("all")}</button>`]
+ .concat(CATS.map(c=>`<button class="chip ${activeCat===c.id?"on":""}" onclick="setCat('${c.id}')">${c.ico} ${lang==="hi"?c.hi:c.en}</button>`)).join("");
+}
+function renderProds(){
+ const q=query.trim().toLowerCase();
+ const list=prods().filter(p=>(activeCat==="all"||p.cat===activeCat)&&(!q||nameOf(p).toLowerCase().includes(q)||(p.hi||"").includes(query)||(p.en||"").toLowerCase().includes(q)||nameOf(shopById(p.shop)||{}).toLowerCase().includes(q)));
+ $("#noProd").style.display=list.length?"none":"block";$("#noProd").textContent=t("noProd");
+ $("#prodGrid").innerHTML=list.map(p=>{const s=shopById(p.shop);return `<div class="card">
+  ${s&&s.demo?`<span class="demo">${t("demoBadge")}</span>`:""}
+  <div class="ico">${p.ico||"📦"}</div><h3>${esc(nameOf(p))}</h3>
+  <p class="muted">${esc(s?nameOf(s):"")}</p>
+  <span class="price">${money(p.price)}</span>${p.mrp?`<span class="mrp">${money(p.mrp)}</span>`:""}
+  <button class="btn" onclick="addCart('${p.id}')">${t("addCart")}</button></div>`;}).join("");
+}
+function cartItems(){return Object.keys(state.cart).map(id=>({p:prodById(id),qty:state.cart[id]})).filter(x=>x.p&&x.qty>0);}
+function cartTotal(){return cartItems().reduce((a,x)=>a+x.p.price*x.qty,0);}
+function renderCart(){
+ const items=cartItems();
+ $("#cartCount").textContent=items.reduce((a,x)=>a+x.qty,0);
+ $("#cartLines").innerHTML=items.length?items.map(x=>`<div class="cartline">
+   <div style="font-size:30px">${x.p.ico||"📦"}</div>
+   <div style="flex:1"><b>${esc(nameOf(x.p))}</b><br><span class="muted">${esc(nameOf(shopById(x.p.shop)||{}))}</span><br><span class="price">${money(x.p.price*x.qty)}</span></div>
+   <div class="qty"><button onclick="chgQty('${x.p.id}',-1)">−</button><b>${x.qty}</b><button onclick="chgQty('${x.p.id}',1)">+</button></div></div>`).join("")
+  :`<p class="muted">${t("cartEmpty")}</p>`;
+ $("#cartTotal").textContent=items.length?t("total")+": "+money(cartTotal()):"";
+ $("#orderForm").style.display=items.length?"grid":"none";
+}
+function renderAdmin(){
+ const sales=state.orders.reduce((a,o)=>a+o.total,0);
+ const comm=Math.round(sales*state.rate/100);
+ $("#stOrders").textContent=state.orders.length;
+ $("#stSales").textContent=money(sales);$("#stComm").textContent=money(comm);
+ $("#stPayout").textContent=money(sales-comm);
+ $("#commExample").textContent=t("example")+": "+money(1000)+" × "+state.rate+"% = "+money(Math.round(1000*state.rate/100))+" ("+t("stComm")+")";
+ $("#orderTable").innerHTML=state.orders.length?`<table><tr><th>${t("thOrder")}</th><th>${t("thShop")}</th><th>${t("thCust")}</th><th>${t("thTotal")}</th><th>${t("thComm")}</th></tr>`+
+  state.orders.slice().reverse().map(o=>`<tr><td>${esc(o.id)}<br><span class="muted">${esc(o.date)}</span></td><td>${esc(o.shopName)}</td><td>${esc(o.custName)}</td><td>${money(o.total)}</td><td>${money(Math.round(o.total*state.rate/100))}</td></tr>`).join("")+"</table>"
+  :`<p class="muted">${t("noOrders")}</p>`;
+}
+function render(){renderStatic();renderShops();renderChips();renderProds();renderCart();renderAdmin();}
+window.setCat=c=>{activeCat=c;renderChips();renderProds();};
+window.filterShop=id=>{const s=shopById(id);query=s?nameOf(s):"";$("#search").value=query;activeCat="all";renderChips();renderProds();document.getElementById("products").scrollIntoView({behavior:"smooth"});};
+window.addCart=id=>{state.cart[id]=(state.cart[id]||0)+1;save();renderCart();toast(t("added"));};
+window.chgQty=(id,d)=>{state.cart[id]=(state.cart[id]||0)+d;if(state.cart[id]<=0)delete state.cart[id];save();renderCart();};
+$("#langBtn").onclick=()=>{lang=lang==="hi"?"en":"hi";localStorage.setItem("trialroom_lang",lang);render();};
+$("#search").oninput=e=>{query=e.target.value;renderProds();};
+$("#searchBtn").onclick=()=>{query=$("#search").value;renderProds();document.getElementById("products").scrollIntoView({behavior:"smooth"});};
+$("#cartBtn").onclick=()=>{$("#cartDrawer").classList.add("open");renderCart();};
+$("#closeCart").onclick=$("#scrim").onclick=()=>$("#cartDrawer").classList.remove("open");
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#cartDrawer").classList.remove("open");});
+$("#shopForm").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+ const cat=CATS.find(c=>c.id===f.get("cat"));
+ state.shops.push({id:"s"+Date.now(),ico:cat?cat.ico:"🏪",cat:f.get("cat"),name:String(f.get("name")).trim(),
+  owner:String(f.get("owner")||"").trim(),area:String(f.get("area")||"").trim(),whatsapp:String(f.get("whatsapp")).trim()});
+ save();e.target.reset();render();toast(t("shopAdded"));document.getElementById("addshop").scrollIntoView({behavior:"smooth"});};
+$("#prodForm").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+ const shop=shopById(f.get("shopId"));
+ state.prods.push({id:"u"+Date.now(),shop:f.get("shopId"),cat:f.get("cat"),ico:(CATS.find(c=>c.id===f.get("cat"))||{}).ico||"📦",
+  name:String(f.get("name")).trim(),price:Math.max(1,Number(f.get("price"))||0)});
+ save();e.target.reset();render();toast(t("prodAdded"));};
+$("#commForm").onsubmit=e=>{e.preventDefault();state.rate=Math.min(50,Math.max(0,Number($("#commRate").value)||0));save();renderAdmin();toast(t("rateSaved"));};
+$("#orderForm").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const items=cartItems();if(!items.length)return;
+ const byShop={};items.forEach(x=>{(byShop[x.p.shop]=byShop[x.p.shop]||[]).push(x);});
+ const made=[];
+ Object.keys(byShop).forEach(shopId=>{const s=shopById(shopId);const lines=byShop[shopId];
+  const total=lines.reduce((a,x)=>a+x.p.price*x.qty,0);
+  const id="TR-"+new Date().getFullYear()+"-"+String(state.orders.length+1).padStart(4,"0");
+  const order={id,date:new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata"}),shopId,shopName:s?nameOf(s):"",
+   custName:String(f.get("name")).trim(),mobile:String(f.get("mobile")).trim(),address:String(f.get("address")).trim(),
+   pay:f.get("pay"),total,items:lines.map(x=>({name:nameOf(x.p),qty:x.qty,price:x.p.price}))};
+  state.orders.push(order);made.push({order,shop:s});});
+ state.cart={};save();renderCart();renderAdmin();
+ $("#orderDone").innerHTML=made.map(({order,shop})=>{
+  const text=["Trial Room Order "+order.id,"Shop: "+order.shopName,
+   ...order.items.map(i=>"- "+i.name+" x"+i.qty+" = "+money(i.price*i.qty)),
+   "Total: "+money(order.total),"Name: "+order.custName,"Mobile: "+order.mobile,
+   "Address: "+order.address,"Payment: "+(order.pay==="upi"?"UPI":"Cash on delivery")].join("\n");
+  const wa=shop&&shop.whatsapp?`<a target="_blank" rel="noopener" href="https://wa.me/91${shop.whatsapp}?text=${encodeURIComponent(text)}"><button class="wa">${t("orderWa")}</button></a>`
+   :`<div class="note">${t("noWa")}</div>`;
+  return `<div class="note ok"><b>${t("orderOk")} ${esc(order.id)}</b><br>${esc(order.shopName)} — ${money(order.total)}${wa}
+   <button class="ghost" style="width:100%;margin-top:8px" onclick="navigator.clipboard&&navigator.clipboard.writeText(${JSON.stringify(text)});toast('${t("copied")}')">${t("copyOrder")}</button></div>`;}).join("");
+ e.target.reset();};
+render();
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>

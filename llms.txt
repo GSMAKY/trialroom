@@ -1,0 +1,7 @@
+# Trial Room
+
+> Apne sthaniya bazaar ki dukaanon ka samaan ghar baithe dekhne ki website: dukaanedaar apna samaan daam, photo, size aur rang ke saath jodte hain, graahak khoj kar 3D Trial me andaaz dekh sakte hain. 3D Trial ek andaaz hai, asal photo nahi; kharidne se pehle dukaan par samaan dekh lein. Kuch suchi DEMO ke roop me chinhit hai.
+
+## Mukhya panne
+
+- [Home](https://trialroom-zeta.vercel.app/): Bazaar khoj, dukaanen aur samaan
